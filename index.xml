@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>releaser</title><link>https://releaser.k3nny.fr/</link><description>Recent content on releaser</description><generator>Hugo</generator><language>en</language><atom:link href="https://releaser.k3nny.fr/index.xml" rel="self" type="application/rss+xml"/><item><title>Installation</title><link>https://releaser.k3nny.fr/installation/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://releaser.k3nny.fr/installation/</guid><description>&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="pre-built-binaries"
+ &gt;
+ Pre-built binaries
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/installation/#pre-built-binaries" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Pre-built binaries" aria-label="Anchor to: Pre-built binaries" href="#pre-built-binaries"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;Download the latest release for your platform from either forge — both publish identical binaries for every tag:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a
+ class="gdoc-markdown__link"
+ href="https://git.k3nny.fr/k3nny/releaser/releases"
+&gt;git.k3nny.fr releases&lt;/a&gt; (primary)&lt;/li&gt;
+&lt;li&gt;&lt;a
+ class="gdoc-markdown__link"
+ href="https://github.com/k3nnyfr/releaser/releases"
+&gt;GitHub releases&lt;/a&gt; (mirror)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Linux (amd64)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -sSL https://git.k3nny.fr/k3nny/releaser/releases/download/v1.11.0/releaser-v1.11.0-linux-amd64 &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -o /usr/local/bin/releaser
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;chmod +x /usr/local/bin/releaser
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Same binary from the GitHub mirror&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -sSL https://github.com/k3nnyfr/releaser/releases/download/v1.11.0/releaser-v1.11.0-linux-amd64 &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -o /usr/local/bin/releaser
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Available platforms: &lt;code&gt;linux-amd64&lt;/code&gt;, &lt;code&gt;linux-arm64&lt;/code&gt;, &lt;code&gt;darwin-amd64&lt;/code&gt;, &lt;code&gt;darwin-arm64&lt;/code&gt;, &lt;code&gt;windows-amd64.exe&lt;/code&gt;. Asset names embed the tag (&lt;code&gt;releaser-&amp;lt;tag&amp;gt;-&amp;lt;os&amp;gt;-&amp;lt;arch&amp;gt;&lt;/code&gt;), so download URLs must name an explicit version.&lt;/p&gt;</description></item><item><title>CLI Reference</title><link>https://releaser.k3nny.fr/usage/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://releaser.k3nny.fr/usage/</guid><description>&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="common-workflows"
+ &gt;
+ Common workflows
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/usage/#common-workflows" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Common workflows" aria-label="Anchor to: Common workflows" href="#common-workflows"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Scaffold a default .releaser.yml&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;releaser --init
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Preview next version (no side effects)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;releaser --dry-run
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Full release: bump versions, commit, tag, push, create release&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;releaser
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Commit and tag locally — skip push and release creation&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;releaser --no-push
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Push commit and tag but skip creating the release&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;releaser --no-release
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Update files but stop before committing&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;releaser --no-commit
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# ... review changes, then commit manually and re-run:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;releaser --tag-only
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Verbose mode: show config sources, commit analysis, version decision&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;releaser --verbose --dry-run
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="flags"
+ &gt;
+ Flags
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/usage/#flags" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Flags" aria-label="Anchor to: Flags" href="#flags"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Flag&lt;/th&gt;
+					&lt;th&gt;Default&lt;/th&gt;
+					&lt;th&gt;Description&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--dry-run&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Print next version and exit without making any changes&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--check&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Preflight: validate branch, working tree, remote URL, push auth, version files, and release target without releasing. Uncommitted changes only produce a warning, unless &lt;code&gt;--strict&lt;/code&gt; is set&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--strict&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Fail on any uncommitted change to a tracked file, even in CI, with &lt;code&gt;--check&lt;/code&gt;, or with &lt;code&gt;--tag-only&lt;/code&gt;. No effect with &lt;code&gt;--dry-run&lt;/code&gt; or &lt;code&gt;--no-commit&lt;/code&gt; (&lt;a
+ class="gdoc-markdown__link"
+ href="https://releaser.k3nny.fr/ci-integration/#uncommitted-changes"
+&gt;details&lt;/a&gt;)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--branch &amp;lt;name&amp;gt;&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;auto-detected&lt;/td&gt;
+					&lt;td&gt;Override branch name (detached HEAD falls back to &lt;code&gt;CI_COMMIT_BRANCH&lt;/code&gt;, &lt;code&gt;CI_COMMIT_REF_NAME&lt;/code&gt;, &lt;code&gt;GITHUB_REF_NAME&lt;/code&gt;)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--branch-pattern &amp;lt;regex&amp;gt;&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;^(?:.*/)?release/(\d+)\.(\d+)$&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Override branch pattern (two capture groups: major, minor)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--tag-prefix &amp;lt;prefix&amp;gt;&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Prefix for version tags (e.g. &lt;code&gt;v&lt;/code&gt; → &lt;code&gt;v1.2.3&lt;/code&gt;)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--pom &amp;lt;path&amp;gt;&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;pom.xml&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Path to pom.xml relative to repo root&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--gradle &amp;lt;path&amp;gt;&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;—&lt;/td&gt;
+					&lt;td&gt;Override &lt;code&gt;gradle.build_file&lt;/code&gt; from config&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--pyproject &amp;lt;path&amp;gt;&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;—&lt;/td&gt;
+					&lt;td&gt;Override &lt;code&gt;python.pyproject_toml&lt;/code&gt; from config&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--changelog-file &amp;lt;path&amp;gt;&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;CHANGELOG.md&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Path to changelog file&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--release-env-file &amp;lt;path&amp;gt;&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;code&gt;release.env&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Path for dotenv artifact; pass &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt; to disable&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--allow-shallow&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Proceed in a shallow clone even when no previous release tag is found&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--no-commit&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Update version files but stop before committing&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--no-push&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Commit and tag locally, skip push and release&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--no-release&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Push branch and tag but skip release creation&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--tag-only&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Skip version file updates — tag HEAD and push&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--init&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Scaffold a default &lt;code&gt;.releaser.yml&lt;/code&gt; and exit&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;--verbose&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;false&lt;/td&gt;
+					&lt;td&gt;Print config table, commit analysis, and version decision&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="exit-codes"
+ &gt;
+ Exit codes
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/usage/#exit-codes" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Exit codes" aria-label="Anchor to: Exit codes" href="#exit-codes"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Code&lt;/th&gt;
+					&lt;th&gt;Meaning&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;0&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Success&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;1&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Error (config, git, API, etc.)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;2&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;No releasable commits found — nothing to do&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="version-bump-rules"
+ &gt;
+ Version bump rules
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/usage/#version-bump-rules" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Version bump rules" aria-label="Anchor to: Version bump rules" href="#version-bump-rules"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;By default all releasable commits bump the &lt;strong&gt;patch&lt;/strong&gt; component (minor is pinned to the branch). Override per commit type via &lt;code&gt;git.bump_rules&lt;/code&gt; in &lt;code&gt;.releaser.yml&lt;/code&gt;:&lt;/p&gt;</description></item><item><title>Configuration</title><link>https://releaser.k3nny.fr/configuration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://releaser.k3nny.fr/configuration/</guid><description>&lt;p&gt;&lt;code&gt;releaser&lt;/code&gt; reads &lt;code&gt;.releaser.yml&lt;/code&gt; from the repository root. All fields are optional — missing values fall back to the defaults shown below. Run &lt;code&gt;releaser --init&lt;/code&gt; to scaffold the file with annotations.&lt;/p&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="full-reference"
+ &gt;
+ Full reference
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/configuration/#full-reference" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Full reference" aria-label="Anchor to: Full reference" href="#full-reference"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;git&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;tag_prefix&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# default: no prefix; &amp;#34;v&amp;#34; for v1.2.3 style&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;branch_pattern&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;^(?:.*/)?release/(\\d+)\\.(\\d+)$&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# two capture groups: major, minor&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commit_message&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;chore(release): {version} [skip ci]&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;author_name&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# defaults to git config user.name&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;author_email&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# defaults to git config user.email&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Limit which commit types trigger a release (default: all three).&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;releasable_types&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;- &lt;span class="l"&gt;fix&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;- &lt;span class="l"&gt;feat&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;- &lt;span class="l"&gt;breaking&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Control which version component each commit type bumps.&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Valid values: &amp;#34;patch&amp;#34; (default) or &amp;#34;minor&amp;#34;.&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;bump_rules&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;breaking&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;patch&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;feat&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;patch&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;fix&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;patch&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;maven&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;pom_path&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;pom.xml&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# single pom.xml, relative to repo root&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Multi-module: list overrides pom_path.&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# pom_paths:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# - &amp;#34;pom.xml&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# - &amp;#34;module-a/pom.xml&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# - &amp;#34;module-b/pom.xml&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;node&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# opt-in — omit section to skip&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# package_json: &amp;#34;package.json&amp;#34; # single path&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Monorepo: list overrides package_json.&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# package_jsons:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# - &amp;#34;packages/frontend/package.json&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# - &amp;#34;packages/backend/package.json&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;gradle&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# opt-in — omit section to skip&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# build_file: &amp;#34;build.gradle&amp;#34; # Groovy or Kotlin DSL; single path&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Multi-module: list overrides build_file.&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# build_files:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# - &amp;#34;build.gradle&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# - &amp;#34;module-a/build.gradle&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;python&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# opt-in — omit section to skip&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# pyproject_toml: &amp;#34;pyproject.toml&amp;#34; # PEP 621 [project].version or [tool.poetry].version&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Monorepo: list overrides pyproject_toml.&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# pyproject_tomls:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# - &amp;#34;pyproject.toml&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# - &amp;#34;packages/cli/pyproject.toml&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;gitlab&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;url&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;https://gitlab.example.com&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# or env CI_SERVER_URL&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;token&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# prefer env GITLAB_TOKEN&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;project&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# prefer env CI_PROJECT_ID or CI_PROJECT_PATH&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;github&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;token&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# prefer env GITHUB_TOKEN&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;repo&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# &amp;#34;owner/repo&amp;#34; format&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;notify&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# opt-in — every field independent; failures are warnings, not errors&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# slack_webhook_url: &amp;#34;&amp;#34; # or env SLACK_WEBHOOK_URL&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# teams_webhook_url: &amp;#34;&amp;#34; # or env TEAMS_WEBHOOK_URL&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# google_chat_webhook_url: &amp;#34;&amp;#34; # or env GOOGLE_CHAT_WEBHOOK_URL&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# telegram_bot_token: &amp;#34;&amp;#34; # or env TELEGRAM_BOT_TOKEN (both required)&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# telegram_chat_id: &amp;#34;&amp;#34; # or env TELEGRAM_CHAT_ID&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# webhook_url: &amp;#34;&amp;#34; # generic {&amp;#34;version&amp;#34;,&amp;#34;notes&amp;#34;} JSON POST; or env RELEASER_WEBHOOK_URL&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;blockquote class="gdoc-hint note"&gt;
+ &lt;div class="gdoc-hint__title flex gap-8 align-center"&gt;&lt;i class="fa note"&gt;&lt;/i&gt;
+ &lt;span&gt;Note&lt;/span&gt;&lt;/div&gt;
+ &lt;div class="gdoc-hint__text"&gt;When both &lt;code&gt;github.*&lt;/code&gt; and &lt;code&gt;gitlab.*&lt;/code&gt; are configured, GitHub takes precedence.&lt;/div&gt;
+&lt;/blockquote&gt;
+
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="environment-variables"
+ &gt;
+ Environment variables
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/configuration/#environment-variables" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Environment variables" aria-label="Anchor to: Environment variables" href="#environment-variables"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Variable&lt;/th&gt;
+					&lt;th&gt;Used for&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;GITLAB_TOKEN&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;GitLab API auth + HTTPS push auth&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;CI_SERVER_URL&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;GitLab instance URL&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;CI_PROJECT_ID&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;GitLab project identifier (numeric)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;CI_PROJECT_PATH&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;GitLab project identifier (fallback)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;GITHUB_TOKEN&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;GitHub API auth&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;SLACK_WEBHOOK_URL&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Slack release notification&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;TEAMS_WEBHOOK_URL&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Microsoft Teams release notification&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;GOOGLE_CHAT_WEBHOOK_URL&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Google Chat release notification&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;TELEGRAM_BOT_TOKEN&lt;/code&gt; / &lt;code&gt;TELEGRAM_CHAT_ID&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Telegram release notification (both required)&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;&lt;code&gt;RELEASER_WEBHOOK_URL&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;Generic webhook release notification&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="config-sources"
+ &gt;
+ Config sources
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/configuration/#config-sources" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Config sources" aria-label="Anchor to: Config sources" href="#config-sources"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;Run &lt;code&gt;releaser --verbose --dry-run&lt;/code&gt; to see every config key, its resolved value, and where it came from (&lt;code&gt;default&lt;/code&gt; / &lt;code&gt;config file&lt;/code&gt; / &lt;code&gt;env: VARNAME&lt;/code&gt; / &lt;code&gt;flag: --name&lt;/code&gt;).&lt;/p&gt;</description></item><item><title>CI Integration</title><link>https://releaser.k3nny.fr/ci-integration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://releaser.k3nny.fr/ci-integration/</guid><description>&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="gitlab-ci"
+ &gt;
+ GitLab CI
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/ci-integration/#gitlab-ci" class="gdoc-page__anchor clip flex align-center" title="Anchor to: GitLab CI" aria-label="Anchor to: GitLab CI" href="#gitlab-ci"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;The simplest setup uses the reusable job template shipped alongside &lt;code&gt;releaser&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c"&gt;# .gitlab-ci.yml&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;include&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;- &lt;span class="nt"&gt;project&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;releaser/releaser&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;file&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;.releaser.gitlab-ci.yml&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;release&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;extends&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;.releaser&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;variables&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;GITLAB_TOKEN&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;$RELEASE_TOKEN &lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# project/group variable with api + write_repository scope&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Or write it inline:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;release&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;stage&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;release&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;image&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;registry.example.com/releaser:latest&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;rules&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;- &lt;span class="nt"&gt;if&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;$CI_COMMIT_BRANCH =~ /^release\/.+$/&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;variables&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;GITLAB_TOKEN&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;$RELEASE_TOKEN&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;GIT_DEPTH&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# full history — shallow clones hide previous release tags&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;script&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;- &lt;span class="l"&gt;releaser&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;artifacts&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;reports&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;dotenv&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;release.env &lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# exposes NEXT_VERSION to downstream jobs&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="consuming-next_version-downstream"
+ &gt;
+ Consuming &lt;code&gt;NEXT_VERSION&lt;/code&gt; downstream
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/ci-integration/#consuming-next_version-downstream" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Consuming NEXT_VERSION downstream" aria-label="Anchor to: Consuming NEXT_VERSION downstream" href="#consuming-next_version-downstream"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;The &lt;code&gt;release.env&lt;/code&gt; dotenv artifact exports &lt;code&gt;NEXT_VERSION=&amp;lt;tag&amp;gt;&lt;/code&gt; automatically. Downstream jobs can use it:&lt;/p&gt;</description></item><item><title>Changelog</title><link>https://releaser.k3nny.fr/changelog/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://releaser.k3nny.fr/changelog/</guid><description>&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v1110--2026-12-28"
+ &gt;
+ v1.11.0 — 2026-12-28
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v1110--2026-12-28" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.11.0 — 2026-12-28" aria-label="Anchor to: v1.11.0 — 2026-12-28" href="#v1110--2026-12-28"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--strict&lt;/code&gt; flag&lt;/strong&gt; — fails on any uncommitted change to a tracked file, including in CI, with &lt;code&gt;--check&lt;/code&gt;, and with &lt;code&gt;--tag-only&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="changed"
+ &gt;
+ Changed
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#changed" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Changed" aria-label="Anchor to: Changed" href="#changed"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Uncommitted changes no longer stop a release in CI&lt;/strong&gt; — unstaged changes only produce a warning; staged files and changes to files releaser rewrites still stop it, except with &lt;code&gt;--tag-only&lt;/code&gt;. Behavior outside CI is unchanged&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--check&lt;/code&gt; only warns about uncommitted changes&lt;/strong&gt; — it lists the files and says whether a release would be blocked&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="fixed"
+ &gt;
+ Fixed
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#fixed" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Fixed" aria-label="Anchor to: Fixed" href="#fixed"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Doubled &lt;code&gt;v&lt;/code&gt; in the version banner&lt;/strong&gt; — release builds printed &lt;code&gt;vv1.10.2&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v1100--2026-07-16"
+ &gt;
+ v1.10.0 — 2026-07-16
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v1100--2026-07-16" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.10.0 — 2026-07-16" aria-label="Anchor to: v1.10.0 — 2026-07-16" href="#v1100--2026-07-16"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-1"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-1" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-1"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--check&lt;/code&gt; preflight&lt;/strong&gt; — validates branch, working tree, shallow clone, remote URL, push auth, version files, and release target without releasing; reports all problems at once, non-zero exit on failure&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Shallow clone detection&lt;/strong&gt; — refuses to release when the clone is shallow and no previous tag is found (tags may be beyond the fetch depth); &lt;code&gt;--allow-shallow&lt;/code&gt; bypasses the guard for a genuine first release&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v190--2026-07-16"
+ &gt;
+ v1.9.0 — 2026-07-16
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v190--2026-07-16" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.9.0 — 2026-07-16" aria-label="Anchor to: v1.9.0 — 2026-07-16" href="#v190--2026-07-16"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-2"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-2" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-2"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CI branch detection fallback&lt;/strong&gt; — on detached HEAD, the branch name falls back to &lt;code&gt;CI_COMMIT_BRANCH&lt;/code&gt;, then &lt;code&gt;CI_COMMIT_REF_NAME&lt;/code&gt; (GitLab CI), then &lt;code&gt;GITHUB_REF_NAME&lt;/code&gt; (GitHub Actions); &lt;code&gt;--branch&lt;/code&gt; is no longer required in CI&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="fixed-1"
+ &gt;
+ Fixed
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#fixed-1" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Fixed" aria-label="Anchor to: Fixed" href="#fixed-1"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Detached HEAD push&lt;/strong&gt; — go-git pushes silently skipped the branch update in detached CI checkouts (only the tag was pushed); the branch is now pushed from HEAD&amp;rsquo;s commit hash&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v180--2026-07-12"
+ &gt;
+ v1.8.0 — 2026-07-12
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v180--2026-07-12" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.8.0 — 2026-07-12" aria-label="Anchor to: v1.8.0 — 2026-07-12" href="#v180--2026-07-12"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-3"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-3" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-3"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Release notifications&lt;/strong&gt; — best-effort notification on release to Slack, Microsoft Teams, Google Chat, Telegram, and/or a generic JSON webhook via the new &lt;code&gt;notify&lt;/code&gt; config section; every target is independently opt-in (config file or env var), and a failed notification never fails the release&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v170--2026-07-12"
+ &gt;
+ v1.7.0 — 2026-07-12
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v170--2026-07-12" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.7.0 — 2026-07-12" aria-label="Anchor to: v1.7.0 — 2026-07-12" href="#v170--2026-07-12"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-4"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-4" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-4"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Python &lt;code&gt;pyproject.toml&lt;/code&gt; support&lt;/strong&gt; — opt-in via &lt;code&gt;python.pyproject_toml&lt;/code&gt; (single) or &lt;code&gt;python.pyproject_tomls&lt;/code&gt; (list); reads &lt;code&gt;[project].version&lt;/code&gt; (PEP 621) first, then &lt;code&gt;[tool.poetry].version&lt;/code&gt;; original formatting preserved; &lt;code&gt;--pyproject &amp;lt;path&amp;gt;&lt;/code&gt; CLI flag for one-off overrides&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v160--2026-07-11"
+ &gt;
+ v1.6.0 — 2026-07-11
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v160--2026-07-11" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.6.0 — 2026-07-11" aria-label="Anchor to: v1.6.0 — 2026-07-11" href="#v160--2026-07-11"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-5"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-5" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-5"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Gradle support&lt;/strong&gt; — opt-in via &lt;code&gt;gradle.build_file&lt;/code&gt; (single path) or &lt;code&gt;gradle.build_files&lt;/code&gt; (list, overrides single); supports both Groovy DSL (&lt;code&gt;version = '1.2.3'&lt;/code&gt;) and Kotlin DSL (&lt;code&gt;version = &amp;quot;1.2.3&amp;quot;&lt;/code&gt;); original quote style preserved on write; &lt;code&gt;--gradle &amp;lt;path&amp;gt;&lt;/code&gt; CLI flag for one-off overrides&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v151--2026-07-11"
+ &gt;
+ v1.5.1 — 2026-07-11
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v151--2026-07-11" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.5.1 — 2026-07-11" aria-label="Anchor to: v1.5.1 — 2026-07-11" href="#v151--2026-07-11"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-6"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-6" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-6"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Documentation site&lt;/strong&gt; — Hugo + Geekdoc; installation, CLI reference, configuration, CI integration, and changelog pages; deployed to &lt;code&gt;gh-pages&lt;/code&gt; via Gitea CI on push to &lt;code&gt;main&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;FuzzUpdate&lt;/code&gt;&lt;/strong&gt; in &lt;code&gt;internal/changelog&lt;/code&gt; and &lt;strong&gt;&lt;code&gt;FuzzWriteVersion&lt;/code&gt;&lt;/strong&gt; in &lt;code&gt;internal/node&lt;/code&gt; — complete fuzz coverage for all file-rewriting packages&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="changed-1"
+ &gt;
+ Changed
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#changed-1" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Changed" aria-label="Anchor to: Changed" href="#changed-1"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CLAUDE.md&lt;/strong&gt; — fuzzing completeness guidelines with authoritative table&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v150--2026-07-11"
+ &gt;
+ v1.5.0 — 2026-07-11
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v150--2026-07-11" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.5.0 — 2026-07-11" aria-label="Anchor to: v1.5.0 — 2026-07-11" href="#v150--2026-07-11"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-7"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-7" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-7"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Multi-module Maven support&lt;/strong&gt; — &lt;code&gt;maven.pom_paths: [...]&lt;/code&gt; lists multiple &lt;code&gt;pom.xml&lt;/code&gt; paths; overrides &lt;code&gt;pom_path&lt;/code&gt;; each path is updated and committed in the same release commit&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Node.js &lt;code&gt;package.json&lt;/code&gt; support&lt;/strong&gt; — opt-in via &lt;code&gt;node.package_json&lt;/code&gt; (single path) or &lt;code&gt;node.package_jsons&lt;/code&gt; (list); version bumped in-place alongside &lt;code&gt;pom.xml&lt;/code&gt; and &lt;code&gt;CHANGELOG.md&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;git.bump_rules&lt;/code&gt; config&lt;/strong&gt; — controls which version component each commit type bumps: &lt;code&gt;breaking&lt;/code&gt;, &lt;code&gt;feat&lt;/code&gt;, &lt;code&gt;fix&lt;/code&gt; each accept &lt;code&gt;&amp;quot;patch&amp;quot;&lt;/code&gt; (default) or &lt;code&gt;&amp;quot;minor&amp;quot;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;100% per-package statement coverage&lt;/strong&gt; across all 12 packages via injectable function vars&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="changed-2"
+ &gt;
+ Changed
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#changed-2" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Changed" aria-label="Anchor to: Changed" href="#changed-2"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--pom&lt;/code&gt; flag&lt;/strong&gt; now clears &lt;code&gt;maven.pom_paths&lt;/code&gt; before setting &lt;code&gt;maven.pom_path&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;version.Next()&lt;/code&gt; signature&lt;/strong&gt; — accepts a bump-rules map as a sixth parameter; &lt;code&gt;nil&lt;/code&gt; defaults to all-patch&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verbose config table&lt;/strong&gt; — now includes &lt;code&gt;git.bump_rules.*&lt;/code&gt;, &lt;code&gt;maven.pom_paths&lt;/code&gt;, and &lt;code&gt;node.paths&lt;/code&gt; rows&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v140--2026-07-11"
+ &gt;
+ v1.4.0 — 2026-07-11
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v140--2026-07-11" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.4.0 — 2026-07-11" aria-label="Anchor to: v1.4.0 — 2026-07-11" href="#v140--2026-07-11"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-8"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-8" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-8"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GitHub release support&lt;/strong&gt; — &lt;code&gt;internal/ghclient&lt;/code&gt; package; configured via &lt;code&gt;github.token&lt;/code&gt; + &lt;code&gt;github.repo&lt;/code&gt;; GitHub takes precedence over GitLab when both are configured&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SSH agent push&lt;/strong&gt; — go-git &lt;code&gt;gitssh.NewSSHAgentAuth&lt;/code&gt; for &lt;code&gt;git@&lt;/code&gt; / &lt;code&gt;ssh://&lt;/code&gt; remotes&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--release-env-file&lt;/code&gt; flag&lt;/strong&gt; — override dotenv artifact path; pass &lt;code&gt;&amp;quot;&amp;quot;&lt;/code&gt; to disable&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;git.releasable_types&lt;/code&gt; config&lt;/strong&gt; — opt-in list of commit types that count as releasable&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CHANGELOG deduplication guard&lt;/strong&gt; — &lt;code&gt;changelog.Update()&lt;/code&gt; is idempotent; skips write if section already exists&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v130--2026-07-07"
+ &gt;
+ v1.3.0 — 2026-07-07
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v130--2026-07-07" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.3.0 — 2026-07-07" aria-label="Anchor to: v1.3.0 — 2026-07-07" href="#v130--2026-07-07"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-9"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-9" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-9"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;release.env&lt;/code&gt; dotenv artifact&lt;/strong&gt; — written on every real release containing &lt;code&gt;NEXT_VERSION=&amp;lt;tag&amp;gt;&lt;/code&gt;; never committed; exposes the version to downstream GitLab CI jobs&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v120--2026-07-07"
+ &gt;
+ v1.2.0 — 2026-07-07
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v120--2026-07-07" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.2.0 — 2026-07-07" aria-label="Anchor to: v1.2.0 — 2026-07-07" href="#v120--2026-07-07"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-10"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-10" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-10"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--verbose&lt;/code&gt; flag&lt;/strong&gt; — prints config table, commit list with parsed types, and version decision&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Colored, structured CLI output&lt;/strong&gt; — &lt;code&gt;·&lt;/code&gt; / &lt;code&gt;✓&lt;/code&gt; / &lt;code&gt;!&lt;/code&gt; prefix symbols; TTY-aware ANSI colors; respects &lt;code&gt;NO_COLOR&lt;/code&gt; and &lt;code&gt;TERM=dumb&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Name and version header&lt;/strong&gt; on every invocation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="changed-3"
+ &gt;
+ Changed
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#changed-3" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Changed" aria-label="Anchor to: Changed" href="#changed-3"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Default &lt;code&gt;tag_prefix&lt;/code&gt; is now empty&lt;/strong&gt; — bare version numbers (&lt;code&gt;1.2.3&lt;/code&gt;) by default; add &lt;code&gt;tag_prefix: &amp;quot;v&amp;quot;&lt;/code&gt; to opt in&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v110--2026-07-07"
+ &gt;
+ v1.1.0 — 2026-07-07
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v110--2026-07-07" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.1.0 — 2026-07-07" aria-label="Anchor to: v1.1.0 — 2026-07-07" href="#v110--2026-07-07"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h3 id="added-11"
+ &gt;
+ Added
+ &lt;/h3&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#added-11" class="gdoc-page__anchor clip flex align-center" title="Anchor to: Added" aria-label="Anchor to: Added" href="#added-11"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CHANGELOG.md auto-update&lt;/strong&gt; — new dated section written on every release, grouped by commit type&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--changelog-file&lt;/code&gt; flag&lt;/strong&gt; — override changelog path&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;--init&lt;/code&gt; flag&lt;/strong&gt; — scaffolds a fully-commented &lt;code&gt;.releaser.yml&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="flex align-center gdoc-page__anchorwrap"&gt;
+ &lt;h2 id="v10-and-earlier"
+ &gt;
+ v1.0 and earlier
+ &lt;/h2&gt;
+ &lt;a data-clipboard-text="https://releaser.k3nny.fr/changelog/#v10-and-earlier" class="gdoc-page__anchor clip flex align-center" title="Anchor to: v1.0 and earlier" aria-label="Anchor to: v1.0 and earlier" href="#v10-and-earlier"&gt;
+ &lt;svg class="gdoc-icon gdoc_link"&gt;&lt;use xlink:href="#gdoc_link"&gt;&lt;/use&gt;&lt;/svg&gt;
+ &lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;See the &lt;a
+ class="gdoc-markdown__link"
+ href="https://git.k3nny.fr/k3nny/releaser/src/branch/main/CHANGELOG.md"
+&gt;full CHANGELOG&lt;/a&gt; in the repository.&lt;/p&gt;</description></item></channel></rss>
