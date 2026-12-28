@@ -12,12 +12,12 @@ Download the latest release for your platform from either forge — both publish
 
 ```bash
 # Linux (amd64)
-curl -sSL https://git.k3nny.fr/k3nny/releaser/releases/download/v1.10.0/releaser-v1.10.0-linux-amd64 \
+curl -sSL https://git.k3nny.fr/k3nny/releaser/releases/download/v1.11.0/releaser-v1.11.0-linux-amd64 \
   -o /usr/local/bin/releaser
 chmod +x /usr/local/bin/releaser
 
 # Same binary from the GitHub mirror
-curl -sSL https://github.com/k3nnyfr/releaser/releases/download/v1.10.0/releaser-v1.10.0-linux-amd64 \
+curl -sSL https://github.com/k3nnyfr/releaser/releases/download/v1.11.0/releaser-v1.11.0-linux-amd64 \
   -o /usr/local/bin/releaser
 ```
 

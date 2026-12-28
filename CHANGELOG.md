@@ -5,6 +5,30 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-28
+
+### Added
+
+- **`--strict` flag** — fails on any uncommitted change to a tracked file, including in CI, with `--check`, and with `--tag-only`
+
+### Changed
+
+- **Uncommitted changes no longer stop a release in CI** — when `CI` is `true` or `1`, unstaged changes are listed in a warning and the release proceeds; staged files and changes to files releaser rewrites (version files, changelog) still stop it, since they would leak into the release commit, except with `--tag-only`, which creates no commit. Behavior outside CI is unchanged
+- **`--check` only warns about uncommitted changes** — in CI or not; it lists the files and says whether a release would be blocked. `--strict` restores the failure
+- **Uncommitted changes are named** — the error and warnings now list the files involved (first 20)
+
+### Fixed
+
+- **Doubled `v` in the version banner** — release builds printed `vv1.10.2`
+
+## [1.10.2] - 2026-11-10
+
+### Fixed
+
+- **Invalid UTF-8 in `--verbose` output** — commit headers longer than 70 characters were truncated on bytes, splitting accented characters or emoji and emitting invalid UTF-8 on stderr (crashing strict decoders such as Python `subprocess` in text mode); truncation now operates on runes
+
+## [1.10.1] - 2026-10-08
+
 ### Added
 
 - **GitHub mirror** — the repository is mirrored from git.k3nny.fr (still the primary source) to [github.com/k3nnyfr/releaser](https://github.com/k3nnyfr/releaser)
@@ -17,7 +41,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- **Invalid UTF-8 in `--verbose` output** — commit headers longer than 70 characters were truncated on bytes, splitting accented characters or emoji and emitting invalid UTF-8 on stderr (crashing strict decoders such as Python `subprocess` in text mode); truncation now operates on runes
 - **Broken download URL in the GitHub Actions example** — `releases/latest/download/releaser-linux-amd64` never matched a real asset (asset names embed the tag)
 - **Build-from-source instructions** — clone URL was `…/k3nny/releaser/releaser.git` (404); stated Go requirement was 1.21+ while `go.mod` requires 1.26
 

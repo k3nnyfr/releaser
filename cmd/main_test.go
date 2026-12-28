@@ -191,6 +191,7 @@ func TestRunBadConfig(t *testing.T) {
 }
 
 func TestRunDirtyTree(t *testing.T) {
+	t.Setenv("CI", "")
 	_, dir := setupRepo(t)
 	// Modify a tracked file without staging
 	os.WriteFile(filepath.Join(dir, "pom.xml"), []byte("<project><version>dirty</version></project>"), 0644)
@@ -1302,7 +1303,7 @@ func TestRunWorkingTreeCheckFails(t *testing.T) {
 	w.Add("x.go")
 	w.Commit("fix: patch something", &gogit.CommitOptions{Author: testSig()})
 
-	// Corrupt the git index so IsWorkingTreeClean fails.
+	// Corrupt the git index so DirtyFiles fails.
 	os.WriteFile(filepath.Join(dir, ".git", "index"), []byte("garbage"), 0644)
 
 	err := execCmd(t, "--branch", "release/1.2", "--repo", dir)

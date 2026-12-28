@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 
 	gogit "github.com/go-git/go-git/v5"
@@ -197,6 +199,7 @@ func newRootCmd() *cobra.Command {
 		tagOnly         bool
 		allowShallow    bool
 		check           bool
+		strict          bool
 		branchOverride  string
 		repoPath        string
 		pomOverride     string
@@ -238,6 +241,7 @@ func newRootCmd() *cobra.Command {
 				tagOnly:        tagOnly,
 				allowShallow:   allowShallow,
 				check:          check,
+				strict:         strict,
 				releaseEnvFile: releaseEnvFile,
 			})
 		},
@@ -252,6 +256,7 @@ func newRootCmd() *cobra.Command {
 	root.Flags().BoolVar(&tagOnly, "tag-only", false, "tag HEAD without updating files (assumes version was already committed)")
 	root.Flags().BoolVar(&allowShallow, "allow-shallow", false, "proceed in a shallow clone even when no previous release tag is found")
 	root.Flags().BoolVar(&check, "check", false, "preflight: validate branch, working tree, remote, auth, version files, and release target without releasing")
+	root.Flags().BoolVar(&strict, "strict", false, "fail on any uncommitted change to a tracked file, even in CI, with --check, or with --tag-only")
 	root.Flags().StringVar(&branchOverride, "branch", "", "override branch name detection (detached HEAD falls back to CI_COMMIT_BRANCH, CI_COMMIT_REF_NAME, GITHUB_REF_NAME)")
 	root.Flags().StringVar(&repoPath, "repo", ".", "path to git repository")
 	root.Flags().StringVar(&pomOverride, "pom", "", "override maven.pom_path from config")
@@ -295,6 +300,7 @@ type options struct {
 	tagOnly         bool
 	allowShallow    bool
 	check           bool
+	strict          bool
 	releaseEnvFile  string
 }
 
@@ -412,6 +418,60 @@ func parseBumpRules(rules config.BumpRulesConfig) map[commits.Type]semver.BumpLe
 	return m
 }
 
+// isCI relies on the CI variable set by GitLab CI, GitHub Actions and Gitea Actions.
+func isCI() bool {
+	ci, _ := strconv.ParseBool(os.Getenv("CI"))
+	return ci
+}
+
+// mergeFiles returns the sorted union of both lists.
+func mergeFiles(a, b []string) []string {
+	merged := slices.Concat(a, b)
+	slices.Sort(merged)
+	return slices.Compact(merged)
+}
+
+// fileList joins paths for display, capped because a line-ending or file-mode
+// mismatch can mark every file of the repository as modified.
+func fileList(files []string) string {
+	const limit = 20
+	if len(files) <= limit {
+		return strings.Join(files, ", ")
+	}
+	return fmt.Sprintf("%s (and %d more)", strings.Join(files[:limit], ", "), len(files)-limit)
+}
+
+// blockingFiles returns the dirty files that must stop a release. Outside CI,
+// or with --strict, that is all of them. In CI, only those whose content would
+// leak into the release commit: go-git commits the whole index, and the files
+// releaser rewrites are staged in full. --tag-only creates no commit, so
+// nothing can leak.
+func blockingFiles(o options, cfg config.Config, staged, unstaged []string) []string {
+	if o.strict || !isCI() {
+		return mergeFiles(staged, unstaged)
+	}
+	if o.tagOnly {
+		return nil
+	}
+	managed := map[string]bool{}
+	for _, p := range slices.Concat(
+		cfg.Maven.EffectivePomPaths(),
+		cfg.Node.EffectivePaths(),
+		cfg.Gradle.EffectiveBuildFiles(),
+		cfg.Python.EffectivePaths(),
+		[]string{o.changelogFile},
+	) {
+		managed[filepath.ToSlash(filepath.Clean(p))] = true
+	}
+	var rewritten []string
+	for _, p := range unstaged {
+		if managed[p] {
+			rewritten = append(rewritten, p)
+		}
+	}
+	return mergeFiles(staged, rewritten)
+}
+
 func run(o options) error {
 	logHeader(version)
 
@@ -497,12 +557,15 @@ func run(o options) error {
 	// --- Dirty check (before any changes) ---
 	// Skipped in --no-commit mode: the user intentionally has changes in flight.
 	if !o.dryRun && !o.noCommit {
-		clean, err := gitutil.IsWorkingTreeClean(repo)
+		staged, unstaged, err := gitutil.DirtyFiles(repo)
 		if err != nil {
 			return fmt.Errorf("check working tree: %w", err)
 		}
-		if !clean {
-			return fmt.Errorf("working tree has uncommitted changes — commit or stash them before releasing")
+		if blocking := blockingFiles(o, cfg, staged, unstaged); len(blocking) > 0 {
+			return fmt.Errorf("working tree has uncommitted changes — commit or stash them before releasing: %s", fileList(blocking))
+		}
+		if dirty := mergeFiles(staged, unstaged); len(dirty) > 0 {
+			logWarn("ignoring uncommitted changes, not part of the release: %s", fileList(dirty))
 		}
 	}
 
@@ -805,10 +868,19 @@ func runCheck(o options, cfg config.Config, absRepo string) error {
 	}
 
 	// --- working tree ---
-	if clean, err := gitutil.IsWorkingTreeClean(repo); err != nil {
+	// Dirtiness alone only warns: the preflight often runs in a job whose
+	// workspace is not the one the release will run in.
+	if staged, unstaged, err := gitutil.DirtyFiles(repo); err != nil {
 		fail("working tree: %v", err)
-	} else if !clean {
-		fail("working tree has uncommitted changes")
+	} else if dirty := mergeFiles(staged, unstaged); len(dirty) > 0 {
+		report := logWarn
+		if o.strict {
+			report = fail
+		}
+		report("working tree has uncommitted changes: %s", fileList(dirty))
+		if blocking := blockingFiles(o, cfg, staged, unstaged); len(blocking) > 0 {
+			logWarn("a release from this working tree would be blocked by: %s", fileList(blocking))
+		}
 	} else {
 		logDone("working tree clean")
 	}

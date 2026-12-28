@@ -3,6 +3,21 @@ title: Changelog
 weight: 50
 ---
 
+## v1.11.0 — 2026-12-28
+
+### Added
+
+- **`--strict` flag** — fails on any uncommitted change to a tracked file, including in CI, with `--check`, and with `--tag-only`
+
+### Changed
+
+- **Uncommitted changes no longer stop a release in CI** — unstaged changes only produce a warning; staged files and changes to files releaser rewrites still stop it, except with `--tag-only`. Behavior outside CI is unchanged
+- **`--check` only warns about uncommitted changes** — it lists the files and says whether a release would be blocked
+
+### Fixed
+
+- **Doubled `v` in the version banner** — release builds printed `vv1.10.2`
+
 ## v1.10.0 — 2026-07-16
 
 ### Added

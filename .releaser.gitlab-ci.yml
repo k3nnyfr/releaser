@@ -39,7 +39,7 @@
 
   variables:
     # Override in your job to change defaults
-    RELEASER_EXTRA_ARGS: ""     # e.g. "--no-push" or "--tag-prefix ''"
+    RELEASER_EXTRA_ARGS: ""     # e.g. "--no-push", "--strict" or "--tag-prefix ''"
     GIT_DEPTH: 0                # full clone — required to find ancestor tags
 
   rules:

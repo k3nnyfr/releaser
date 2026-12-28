@@ -83,7 +83,7 @@ jobs:
       - name: Install releaser
         shell: bash
         env:
-          RELEASER_VERSION: v1.10.0
+          RELEASER_VERSION: v1.11.0
           # On Gitea Actions, https://git.k3nny.fr/k3nny/releaser/releases/download works too.
           RELEASER_BASE_URL: https://github.com/k3nnyfr/releaser/releases/download
         run: |
@@ -118,7 +118,7 @@ jobs:
 
 ## Preflight checks
 
-`releaser --check` validates the release environment without releasing anything: branch resolution and pattern match, working tree state, shallow clone, remote URL parseability (the same parse the push performs — it catches shell-quoting accidents in `set-url` lines), which push auth would be used, configured version files, and the release target. All problems are reported at once, and the exit code is non-zero if any check fails.
+`releaser --check` validates the release environment without releasing anything: branch resolution and pattern match, working tree state, shallow clone, remote URL parseability (the same parse the push performs — it catches shell-quoting accidents in `set-url` lines), which push auth would be used, configured version files, and the release target. All problems are reported at once, and the exit code is non-zero if any check fails. Uncommitted changes are the exception: they only produce a warning, unless `--strict` is set.
 
 Note the split with `--dry-run`: dry-run answers *"what version would be released?"* (it analyzes commits and computes the bump); `--check` answers *"will the release plumbing work?"* (everything dry-run never touches). Run `--check` in merge-request pipelines to catch broken CI configuration before it blocks a real release:
 
@@ -133,6 +133,22 @@ release:check:
   script:
     - releaser --check --branch "release/0.0"   # any pattern-matching name works for validation
 ```
+
+## Uncommitted changes
+
+CI workspaces often contain modified tracked files (generated configuration, line-ending or file-mode differences). A tag points to a commit, so these changes only matter if they can reach the release commit. Untracked files are always ignored. For tracked files:
+
+| Situation | Release in CI | Release outside CI | `--check` |
+|-----------|---------------|--------------------|-----------|
+| Unstaged change to another file | warning | error | warning |
+| Staged file | error | error | warning |
+| Change to a file `releaser` rewrites (version files, changelog) | error | error | warning |
+| Any of these with `--tag-only` (no commit is created) | warning | error | warning |
+| Any of these with `--strict` | error | error | error |
+
+`--dry-run` and `--no-commit` skip this check.
+
+CI is detected from the `CI` variable (`true` or `1`), which GitLab CI, GitHub Actions and Gitea Actions set automatically. Jenkins does not: run `CI=true releaser` there.
 
 ## Shallow clones
 
