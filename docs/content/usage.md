@@ -35,7 +35,8 @@ releaser --verbose --dry-run
 | Flag | Default | Description |
 |------|---------|-------------|
 | `--dry-run` | false | Print next version and exit without making any changes |
-| `--check` | false | Preflight: validate branch, working tree, remote URL, push auth, version files, and release target without releasing |
+| `--check` | false | Preflight: validate branch, working tree, remote URL, push auth, version files, and release target without releasing. Uncommitted changes only produce a warning, unless `--strict` is set |
+| `--strict` | false | Fail on any uncommitted change to a tracked file, even in CI, with `--check`, or with `--tag-only`. No effect with `--dry-run` or `--no-commit` ([details]({{< relref "ci-integration.md#uncommitted-changes" >}})) |
 | `--branch <name>` | auto-detected | Override branch name (detached HEAD falls back to `CI_COMMIT_BRANCH`, `CI_COMMIT_REF_NAME`, `GITHUB_REF_NAME`) |
 | `--branch-pattern <regex>` | `^(?:.*/)?release/(\d+)\.(\d+)$` | Override branch pattern (two capture groups: major, minor) |
 | `--tag-prefix <prefix>` | `""` | Prefix for version tags (e.g. `v` → `v1.2.3`) |

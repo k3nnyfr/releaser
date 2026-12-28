@@ -50,10 +50,11 @@ func logWarn(format string, args ...any) {
 }
 
 // logHeader prints the tool name and version banner to stderr.
+// Release builds inject the git tag, which already carries the "v".
 func logHeader(ver string) {
 	fmt.Fprintf(os.Stderr, "%s  %s\n",
 		paint(ansiBold, "releaser"),
-		paint(ansiDim, "v"+ver))
+		paint(ansiDim, "v"+strings.TrimPrefix(ver, "v")))
 }
 
 // logSection writes a bold section header to stderr (used in verbose mode).

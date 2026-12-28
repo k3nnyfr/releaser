@@ -44,7 +44,7 @@
 
 - [x] Configurable branch pattern (`git.branch_pattern` in `.releaser.yml`, default `release/X.Y`, supports regex e.g. `(?:release|hotfix)/X.Y`)
 - [x] `--branch-pattern` CLI flag to override
-- [x] Dirty working tree check — aborts if tracked files are modified or staged (untracked files ignored)
+- [x] Dirty working tree check — aborts if tracked files are modified or staged (untracked files ignored); relaxed in CI in v1.11.0
 - [x] `--no-commit` flag: update pom.xml then stop — commit manually and re-run with `--tag-only`
 - [x] `--tag-only` flag: skip pom.xml update, tag HEAD and push
 - [x] `Dockerfile` — multi-stage build, alpine final image with `ca-certificates`
@@ -90,3 +90,4 @@
 - ~~Slack / Teams notification on release~~ — ✓ shipped v1.8.0 (`internal/notify`; Slack, Microsoft Teams, Google Chat, Telegram, and generic webhook; each opt-in via `notify.*` config or env var; best-effort — never fails the release)
 - ~~Shallow clone detection~~ — ✓ shipped v1.10.0 (refuses to release when the clone is shallow and no previous tag is found — would silently restart at X.Y.0; `--allow-shallow` escape hatch for a true first release)
 - ~~CI preflight~~ — ✓ shipped v1.10.0 as `--check` (branch resolution, working tree, shallow clone, remote URL parse, push auth method, version files, release target; reports all problems at once). Possible later upgrades: online token-scope validation against the GitLab/GitHub API, promotion to a `doctor` subcommand
+- ~~Tolerate uncommitted changes in CI~~ — ✓ shipped v1.11.0 (warning instead of an error for changes that cannot reach the release commit; `--check` only warns; `--strict` restores the blocking behavior)

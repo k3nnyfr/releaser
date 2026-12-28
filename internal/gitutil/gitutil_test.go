@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -79,67 +80,69 @@ func addAnnotatedTag(t *testing.T, repo *gogit.Repository, name string) {
 	}
 }
 
-// ── IsWorkingTreeClean ────────────────────────────────────────────────────────
+// ── DirtyFiles ────────────────────────────────────────────────────────────────
 
-func TestIsWorkingTreeClean(t *testing.T) {
-	t.Run("clean after commit", func(t *testing.T) {
-		repo, dir := newTestRepo(t)
-		addCommit(t, repo, dir, "chore: init", "initial")
-
-		clean, err := IsWorkingTreeClean(repo)
+func TestDirtyFiles(t *testing.T) {
+	write := func(t *testing.T, dir, name, content string) {
+		t.Helper()
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	stage := func(t *testing.T, repo *gogit.Repository, name string) {
+		t.Helper()
+		w, err := repo.Worktree()
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !clean {
-			t.Error("expected clean working tree after commit")
-		}
-	})
-
-	t.Run("dirty when tracked file is modified", func(t *testing.T) {
-		repo, dir := newTestRepo(t)
-		addCommit(t, repo, dir, "chore: init", "initial")
-
-		os.WriteFile(filepath.Join(dir, "test.txt"), []byte("modified"), 0644)
-
-		clean, err := IsWorkingTreeClean(repo)
-		if err != nil {
+		if _, err := w.Add(name); err != nil {
 			t.Fatal(err)
 		}
-		if clean {
-			t.Error("expected dirty working tree after modification")
-		}
-	})
+	}
 
-	t.Run("dirty when new file is staged", func(t *testing.T) {
-		repo, dir := newTestRepo(t)
-		addCommit(t, repo, dir, "chore: init", "initial")
+	tests := []struct {
+		name         string
+		change       func(t *testing.T, repo *gogit.Repository, dir string)
+		wantStaged   []string
+		wantUnstaged []string
+	}{
+		{"clean after commit", func(*testing.T, *gogit.Repository, string) {}, nil, nil},
+		{"modified tracked file is unstaged", func(t *testing.T, _ *gogit.Repository, dir string) {
+			write(t, dir, "test.txt", "modified")
+		}, nil, []string{"test.txt"}},
+		{"new staged files are sorted", func(t *testing.T, repo *gogit.Repository, dir string) {
+			for _, name := range []string{"b.txt", "a.txt"} {
+				write(t, dir, name, "new")
+				stage(t, repo, name)
+			}
+		}, []string{"a.txt", "b.txt"}, nil},
+		{"staged then modified again is in both", func(t *testing.T, repo *gogit.Repository, dir string) {
+			write(t, dir, "test.txt", "staged")
+			stage(t, repo, "test.txt")
+			write(t, dir, "test.txt", "modified again")
+		}, []string{"test.txt"}, []string{"test.txt"}},
+		{"untracked file is ignored", func(t *testing.T, _ *gogit.Repository, dir string) {
+			write(t, dir, "untracked.txt", "new")
+		}, nil, nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			repo, dir := newTestRepo(t)
+			addCommit(t, repo, dir, "chore: init", "initial")
+			tt.change(t, repo, dir)
 
-		os.WriteFile(filepath.Join(dir, "staged.txt"), []byte("new"), 0644)
-		w, _ := repo.Worktree()
-		w.Add("staged.txt")
-
-		clean, err := IsWorkingTreeClean(repo)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if clean {
-			t.Error("expected dirty working tree with staged file")
-		}
-	})
-
-	t.Run("untracked file does not dirty the tree", func(t *testing.T) {
-		repo, dir := newTestRepo(t)
-		addCommit(t, repo, dir, "chore: init", "initial")
-		os.WriteFile(filepath.Join(dir, "untracked.txt"), []byte("new"), 0644)
-
-		clean, err := IsWorkingTreeClean(repo)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if !clean {
-			t.Error("untracked file should not dirty the working tree")
-		}
-	})
+			staged, unstaged, err := DirtyFiles(repo)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !slices.Equal(staged, tt.wantStaged) {
+				t.Errorf("staged = %v, want %v", staged, tt.wantStaged)
+			}
+			if !slices.Equal(unstaged, tt.wantUnstaged) {
+				t.Errorf("unstaged = %v, want %v", unstaged, tt.wantUnstaged)
+			}
+		})
+	}
 }
 
 // ── CurrentBranch ─────────────────────────────────────────────────────────────
@@ -546,13 +549,13 @@ func TestPushNoRemote(t *testing.T) {
 
 // ── bare-repo error paths ─────────────────────────────────────────────────────
 
-func TestIsWorkingTreeCleanBareRepo(t *testing.T) {
+func TestDirtyFilesBareRepo(t *testing.T) {
 	dir := t.TempDir()
 	repo, err := gogit.PlainInit(dir, true) // bare = true
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = IsWorkingTreeClean(repo)
+	_, _, err = DirtyFiles(repo)
 	if err == nil {
 		t.Error("expected error for bare repo (no worktree)")
 	}
@@ -876,9 +879,9 @@ func TestPushWithGoGitUnbornHead(t *testing.T) {
 	}
 }
 
-// ── IsWorkingTreeClean: w.Status() error path ────────────────────────────────
+// ── DirtyFiles: w.Status() error path ────────────────────────────────
 
-func TestIsWorkingTreeCleanCorruptIndex(t *testing.T) {
+func TestDirtyFilesCorruptIndex(t *testing.T) {
 	// Use a filesystem repo so we can corrupt the on-disk index.
 	repo, dir := newTestRepo(t)
 	addCommit(t, repo, dir, "chore: init", "initial")
@@ -895,7 +898,7 @@ func TestIsWorkingTreeCleanCorruptIndex(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	_, err = IsWorkingTreeClean(repo2)
+	_, _, err = DirtyFiles(repo2)
 	if err == nil {
 		t.Error("expected error when git index is corrupt")
 	}

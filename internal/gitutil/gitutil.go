@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"sort"
+	"slices"
 	"strings"
 	"time"
 
@@ -20,26 +21,29 @@ import (
 	"git.k3nny.fr/releaser/internal/branch"
 )
 
-// IsWorkingTreeClean returns true when there are no staged or modified tracked files.
+// DirtyFiles returns the sorted worktree-relative paths of tracked files with
+// staged and unstaged changes; a file with both kinds appears in both lists.
 // Untracked files are ignored so that unreleased work-in-progress does not block a release.
-func IsWorkingTreeClean(repo *gogit.Repository) (bool, error) {
+func DirtyFiles(repo *gogit.Repository) (staged, unstaged []string, err error) {
 	w, err := repo.Worktree()
 	if err != nil {
-		return false, err
+		return nil, nil, err
 	}
 	status, err := w.Status()
 	if err != nil {
-		return false, err
+		return nil, nil, err
 	}
-	for _, s := range status {
+	for path, s := range status {
 		if s.Staging != gogit.Unmodified && s.Staging != gogit.Untracked {
-			return false, nil
+			staged = append(staged, path)
 		}
 		if s.Worktree != gogit.Unmodified && s.Worktree != gogit.Untracked {
-			return false, nil
+			unstaged = append(unstaged, path)
 		}
 	}
-	return true, nil
+	slices.Sort(staged)
+	slices.Sort(unstaged)
+	return staged, unstaged, nil
 }
 
 // ciBranchEnvVars are checked in order when HEAD is detached: CI runners

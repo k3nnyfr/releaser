@@ -2,7 +2,7 @@
 
 <img src="docs/static/images/releaser-logo-128.png" alt="releaser logo" width="128">
 
-![release](https://img.shields.io/badge/release-v1.10.0-blue.svg)
+![release](https://img.shields.io/badge/release-v1.11.0-blue.svg)
 
 A CI-friendly release automation tool for GitFlow workflows using Conventional Commits.
 
@@ -50,7 +50,7 @@ Pre-built binaries (`linux-amd64`, `linux-arm64`, `darwin-amd64`, `darwin-arm64`
 - **[GitHub releases](https://github.com/k3nnyfr/releaser/releases)** — read-only mirror of git.k3nny.fr; issues and contributions go to the primary repository
 
 ```bash
-curl -sSL https://github.com/k3nnyfr/releaser/releases/download/v1.10.0/releaser-v1.10.0-linux-amd64 \
+curl -sSL https://github.com/k3nnyfr/releaser/releases/download/v1.11.0/releaser-v1.11.0-linux-amd64 \
   -o /usr/local/bin/releaser
 chmod +x /usr/local/bin/releaser
 ```
@@ -95,7 +95,11 @@ releaser --verbose --dry-run
 
 # Preflight: validate branch, working tree, remote URL, push auth,
 # version files, and release target — reports all problems at once
+# (uncommitted changes only produce a warning)
 releaser --check
+
+# Fail on any uncommitted change to a tracked file, even in CI or with --check
+releaser --strict
 
 # Target a specific pom.xml
 releaser --pom path/to/pom.xml
@@ -178,6 +182,7 @@ notify:                                              # opt-in — every field in
 | Variable           | Used for                          |
 |--------------------|-----------------------------------|
 | `GITLAB_TOKEN`     | GitLab API auth + HTTPS push auth |
+| `CI`               | `true` / `1` (set by GitLab, GitHub and Gitea runners): tolerate uncommitted changes that cannot reach the release commit |
 | `CI_SERVER_URL`    | GitLab instance URL               |
 | `CI_PROJECT_ID`    | GitLab project identifier (numeric) |
 | `CI_PROJECT_PATH`  | GitLab project identifier (fallback) |
@@ -207,6 +212,10 @@ release:
     reports:
       dotenv: release.env          # exposes NEXT_VERSION to downstream jobs
 ```
+
+### Uncommitted changes
+
+In CI (`CI=true`), uncommitted changes to tracked files no longer stop a release: they are listed in a warning. Staged files, and changes to files `releaser` rewrites (`pom.xml`, `CHANGELOG.md`, …), still stop it because they would end up in the release commit (`--tag-only` creates no commit, so it tolerates them too). Outside CI any uncommitted change stops the release. Pass `--strict` to get that behavior everywhere.
 
 ## License
 
